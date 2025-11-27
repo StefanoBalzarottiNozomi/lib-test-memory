@@ -41,11 +41,12 @@ typedef struct Datav1 {
 
 typedef void(*ProcessDataV1Func)(Datav1* data);
 
-// This class is exported from the dll
-class LIBV1_API Clibv1 {
-public:
-	Clibv1(void);
-	// TODO: add your methods here.
-};
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 LIBV1_API int ExecuteCallback(ProcessDataV1Func callback);
+
+#ifdef __cplusplus
+}
+#endif

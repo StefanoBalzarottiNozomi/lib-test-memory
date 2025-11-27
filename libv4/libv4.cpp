@@ -8,7 +8,7 @@
 
 
 // This is an example of an exported function.
-LIBV4_API int ExecuteCallback(ProcessDataV3Func	 callback)
+extern "C" LIBV4_API int ExecuteCallback(ProcessDataV3Func	 callback)
 {
 	{
 		Datav3 data1;
@@ -104,7 +104,7 @@ LIBV4_API int ExecuteCallback(ProcessDataV3Func	 callback)
 	return 0;
 }
 
-LIBV4_API int ExecuteCallbackv2(ProcessDataV4Func	 callback)
+extern "C" LIBV4_API int ExecuteCallbackv2(ProcessDataV4Func	 callback)
 {
 	{
 		Datav4WithVData1 data1;
@@ -183,10 +183,4 @@ LIBV4_API int ExecuteCallbackv2(ProcessDataV4Func	 callback)
 
 
 	return 0;
-}
-
-// This is the constructor of a class that has been exported.
-Clibv4::Clibv4()
-{
-	return;
 }

@@ -79,4 +79,12 @@ public:
 	// TODO: add your methods here.
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 LIBV3_API int ExecuteCallback(ProcessDataV3Func callback);
+
+#ifdef __cplusplus
+}
+#endif

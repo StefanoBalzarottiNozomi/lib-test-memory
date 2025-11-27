@@ -6,6 +6,7 @@
 // defined with this macro as being exported.
 #include <string>
 #include <windows.h>
+#include <string>
 #ifdef LIBV4_EXPORTS
 #define LIBV4_API __declspec(dllexport)
 #else
@@ -111,6 +112,14 @@ public:
 	// TODO: add your methods here.
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 LIBV4_API int ExecuteCallback(ProcessDataV3Func callback);
 
 LIBV4_API int ExecuteCallbackv4(ProcessDataV4Func callback);
+
+#ifdef __cplusplus
+}
+#endif

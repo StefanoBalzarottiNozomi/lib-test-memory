@@ -5,10 +5,10 @@
 #include "pch.h"
 #include "framework.h"
 #include "libv1.h"
+#include <cstring>
+#include <string>
 
-
-// This is an example of an exported function.
-LIBV1_API int ExecuteCallback(ProcessDataV1Func callback)
+extern "C" LIBV1_API int ExecuteCallback(ProcessDataV1Func callback)
 {
 	{
 		Datav1 data1;
@@ -23,9 +23,10 @@ LIBV1_API int ExecuteCallback(ProcessDataV1Func callback)
 	{
 		Datav1 data2;
 		data2.dataType = DataType::StringData;
-		std::string sampleString = "This is a sample string data for testing.";
-		data2.bufferSize = sizeof(sampleString);
+		const std::string sampleString = "This is a sample string data for testing.";
+		data2.bufferSize = static_cast<int>(sampleString.size());
 		std::strncpy(data2.buffer.stringData, sampleString.c_str(), DEFAULT_BUFFER_SIZE - 1);
+		data2.buffer.stringData[DEFAULT_BUFFER_SIZE - 1] = '\0';
 		callback(&data2);
 	}
 	{
@@ -35,11 +36,6 @@ LIBV1_API int ExecuteCallback(ProcessDataV1Func callback)
 		callback(&data3);
 	}
 
-    return 0;
+	return 0;
 }
 
-// This is the constructor of a class that has been exported.
-Clibv1::Clibv1()
-{
-    return;
-}
