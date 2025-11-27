@@ -1,0 +1,2 @@
+#define LIBV2_API __declspec(dllexport)
+#define LIBV2_API __declspec(dllimport)
